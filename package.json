@@ -1,0 +1,46 @@
+{
+  "name": "skillens",
+  "version": "0.1.0",
+  "description": "Explore local agent skill references and diagnostics offline",
+  "type": "module",
+  "bin": {
+    "skillens": "cli.js"
+  },
+  "files": [
+    "*.js",
+    "web",
+    "README.zh-CN.md",
+    "docs/galaxy.png",
+    "docs/demo.gif",
+    "CONTRIBUTING.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node cli.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "skill-graph",
+    "developer-tools"
+  ],
+  "homepage": "https://wang111777.github.io/SkillLens/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wang111777/SkillLens.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wang111777/SkillLens/issues"
+  }
+}

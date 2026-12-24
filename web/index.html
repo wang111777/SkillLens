@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><link rel="icon" href="logo.svg" /><title>SkillLens · 技能星图</title>
+  <link rel="stylesheet" href="style.css" />
+  <body inert>
+    <header>
+      <div class="logo">
+        <img src="logo.svg" alt="" width="40" height="40" /><span
+          >SkillLens</span
+        >
+      </div>
+      <nav>
+        <button class="active" onclick="resetAll()" data-i="net">
+          技能星图</button
+        ><button onclick="catalog()" data-i="grid">技能清单</button
+        ><button onclick="diag()" data-i="pulse">诊断</button>
+      </nav>
+      <button id="lang" onclick="window.language()">EN</button
+      ><button id="refresh" title="重新扫描" onclick="location.reload()">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 11a8 8 0 1 0-2 7M20 5v6h-6" />
+        </svg></button
+      ><label
+        ><span data-i="search"></span
+        ><input id="query" placeholder="搜索技能…" aria-label="搜索技能" /><kbd
+          >/</kbd
+        ></label
+      ><button class="primary" data-i="share" onclick="report()">
+        生成报告
+      </button>
+    </header>
+    <main>
+      <article id="stage">
+        <canvas id="sky"></canvas>
+        <div class="top between">
+          <div>
+            <div class="row">
+              <h1>技能星图</h1>
+              <button class="pill" onclick="filters()" id="filter">
+                全部分组
+              </button>
+            </div>
+            <p id="sub"></p>
+          </div>
+          <div class="toolbar" id="modes">
+            <button onclick="mode(0)" class="on">全部关系</button
+            ><button onclick="mode(1)">仅带标记</button>
+          </div>
+        </div>
+        <div class="bottom between">
+          <div class="row legend">
+            <span>带标记引用</span><span>文本提及</span>
+          </div>
+          <div class="row">
+            <button class="box" title="导出图谱" onclick="exportGraph()">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+              </svg>
+            </button>
+            <div class="toolbar">
+              <button data-i="minus" onclick="zoom(0.8)" title="缩小"></button
+              ><span id="scale"></span
+              ><button data-i="plus" onclick="zoom(1.25)" title="放大"></button
+              ><button data-i="fit" onclick="fit()" title="还原视图"></button>
+            </div>
+            <button
+              class="box"
+              id="expand"
+              data-i="expand"
+              onclick="full()"
+              title="切换全屏"
+            ></button>
+          </div>
+        </div>
+        <div id="tip" class="tip" hidden></div>
+      </article>
+      <aside id="side"></aside>
+    </main>
+    <dialog id="pop"></dialog>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
